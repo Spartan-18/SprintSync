@@ -34,4 +34,14 @@ public class ReportController {
     public List<ActivityDto> activity(@PathVariable Long teamId, @AuthenticationPrincipal User user) {
         return reports.recentActivity(teamId, user);
     }
+
+    @GetMapping("/teams/{teamId}/report")
+    public TeamReport report(@PathVariable Long teamId, @AuthenticationPrincipal User user) {
+        return reports.report(teamId, user);
+    }
+
+    @GetMapping("/faculty/overview")
+    public List<FacultyTeamOverview> facultyOverview(@AuthenticationPrincipal User user) {
+        return reports.facultyOverview(user);
+    }
 }

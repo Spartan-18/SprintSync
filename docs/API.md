@@ -27,3 +27,5 @@ Errors look like `{ "status": 400, "error": "message" }`. Full interactive docs:
 | GET | `/teams/{id}/velocity` | member / faculty | Committed vs. completed points per sprint |
 | GET | `/teams/{id}/contributions` | member / faculty | Per-member contribution report |
 | GET | `/teams/{id}/activity` | member / faculty | Last 20 task status changes |
+| GET | `/teams/{id}/report` | member / faculty | Structured contribution report with task, sprint, and GitHub evidence |
+| GET | `/faculty/overview` | faculty | Completion, recent velocity, and review flag count for every team |

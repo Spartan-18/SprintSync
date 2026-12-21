@@ -102,6 +102,21 @@ public final class Dtos {
     public record ContributionDto(UserDto user, int tasksAssigned, int tasksCompleted, int pointsCompleted,
                                   int commits, int pullRequests, double contributionPercent) {}
 
+    public record ReportTask(String title, int points, LocalDateTime completedAt) {}
+    public record ReportEvidence(String type, String message, LocalDateTime activityDate) {}
+    public record MemberReport(UserDto user, int tasksAssigned, int tasksCompleted, double taskCompletionRate,
+                               int pointsCompleted, int commits, int pullRequests, int activeDays,
+                               double workSharePercent, double fairSharePercent, double shareDifferencePercent,
+                               double contributionPercent, double averageCompletionDays, List<String> flags,
+                               List<ReportTask> completedTasks, List<ReportEvidence> recentEvidence) {}
+    public record SprintMemberPoints(String sprintName, List<Integer> pointsByMember) {}
+    public record TeamReport(Long teamId, String teamName, String githubRepo, LocalDate reportDate,
+                             LocalDate periodStart, LocalDate periodEnd, int committedPoints, int completedPoints,
+                             double completionRate, int finishedSprints, List<MemberReport> members,
+                             List<String> memberNames, List<SprintMemberPoints> sprintBreakdown, String methodNote) {}
+    public record FacultyTeamOverview(Long teamId, String teamName, double completionRate,
+                                      double latestVelocity, double previousVelocity, int flagCount) {}
+
     public record ActivityDto(String taskTitle, String changedBy, TaskStatus fromStatus, TaskStatus toStatus, LocalDateTime changedAt) {}
 
     public record SyncResult(int newCommits, int newPullRequests) {}

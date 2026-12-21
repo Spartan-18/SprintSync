@@ -14,4 +14,6 @@ public interface TeamRepository extends JpaRepository<Team, Long> {
 
     @Query("select t from Team t join t.members m where m.id = :userId order by t.name")
     List<Team> findByMemberId(@Param("userId") Long userId);
+    @Query("select distinct t from Team t left join fetch t.members order by t.name")
+    List<Team> findAllWithMembers();
 }

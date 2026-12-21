@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface TaskHistoryRepository extends JpaRepository<TaskHistory, Long> {
     List<TaskHistory> findTop20ByTaskTeamIdOrderByChangedAtDesc(Long teamId);
+    List<TaskHistory> findByTaskTeamIdOrderByChangedAtDesc(Long teamId);
 }

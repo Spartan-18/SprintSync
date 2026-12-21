@@ -12,10 +12,12 @@ export default function Dashboard() {
   const [create, setCreate] = useState({ name: '', description: '', githubRepo: '' });
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
+  const [facultyOverview, setFacultyOverview] = useState([]);
 
   useEffect(() => {
     api.get('/teams').then((r) => setTeams(r.data)).catch((e) => setError(errorMessage(e)));
-  }, []);
+    if (isFaculty) api.get('/faculty/overview').then((r) => setFacultyOverview(r.data)).catch((e) => setError(errorMessage(e)));
+  }, [isFaculty]);
 
   const createTeam = async (e) => {
     e.preventDefault();
@@ -58,6 +60,8 @@ export default function Dashboard() {
           </Link>
         ))}
       </div>
+
+      {isFaculty && <section className="card raised faculty-overview"><h2>Faculty overview</h2><p className="muted">Teams with the most review flags are easiest to spot here.</p><div className="table-wrap"><table><thead><tr><th>Team</th><th>Completion</th><th>Latest sprint velocity</th><th>Previous sprint</th><th>Velocity trend</th><th>Flags</th></tr></thead><tbody>{facultyOverview.map((item) => <tr key={item.teamId}><td><Link className="profile-link" to={`/teams/${item.teamId}`}>{item.teamName}</Link></td><td>{item.completionRate}%</td><td>{item.latestVelocity}</td><td>{item.previousVelocity}</td><td>{item.latestVelocity > item.previousVelocity ? '↑ Improving' : item.latestVelocity < item.previousVelocity ? '↓ Lower' : '→ Steady'}</td><td><strong>{item.flagCount}</strong></td></tr>)}</tbody></table></div></section>}
 
       {!isFaculty && (
         <div className="grid two">

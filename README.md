@@ -10,7 +10,7 @@ Built for the *Software Engineering Project Management* course.
 - Create a team or join one with a 6-character code.
 - Product backlog, sprints (planned / active / completed), and a drag-and-drop Kanban board.
 - Tasks with story points, priority and assignee.
-- Reports: burndown chart, velocity per sprint, per-member contribution score, recent activity.
+- Reports: burndown chart, velocity per sprint, per-member contribution score, recent activity, and an evidence-backed faculty report with CSV and print/PDF export.
 - GitHub integration: commits and pull requests are synced (manually and hourly) and matched to members by GitHub username.
 - Neumorphism UI, responsive, keyboard-focus visible.
 

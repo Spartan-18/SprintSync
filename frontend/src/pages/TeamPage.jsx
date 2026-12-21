@@ -5,6 +5,7 @@ import { useAuth } from '../AuthContext.jsx';
 import Board from '../components/Board.jsx';
 import Reports from '../components/Reports.jsx';
 import TeamSettings from '../components/TeamSettings.jsx';
+import FacultyReport from '../components/FacultyReport.jsx';
 
 const TABS = [
   { key: 'board', label: 'Sprint board' },
@@ -52,7 +53,7 @@ export default function TeamPage() {
       </div>
 
       <nav className="segmented inset" role="tablist">
-        {TABS.map((t) => (
+        {[...TABS, ...(!canEdit ? [{ key: 'faculty-report', label: 'Faculty report' }] : [])].map((t) => (
           <button key={t.key} role="tab" aria-selected={tab === t.key}
             className={tab === t.key ? 'active raised-sm' : ''} onClick={() => setTab(t.key)}>
             {t.label}
@@ -66,6 +67,7 @@ export default function TeamPage() {
       )}
       {tab === 'reports' && <Reports team={team} sprints={sprints} tasks={tasks} />}
       {tab === 'team' && <TeamSettings team={team} canEdit={canEdit} reloadTeam={loadTeam} />}
+      {tab === 'faculty-report' && !canEdit && <FacultyReport teamId={team.id} />}
     </>
   );
 }
