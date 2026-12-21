@@ -3,11 +3,11 @@ import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContai
 import api, { errorMessage } from '../api.js';
 import Avatar from './Avatar.jsx';
 
-const INK = '#26324a';
-const MUTED = '#5d6b85';
-const ACCENT = '#0e7c86';
-const WARM = '#c46a1a';
-const GRID = '#c5cfde';
+const INK = '#202C45';
+const MUTED = '#64748B';
+const ACCENT = '#087F8C';
+const SECONDARY = '#5367B8';
+const GRID = '#DCE3ED';
 
 const dayLabel = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 const STATUS_TEXT = { TODO: 'To do', IN_PROGRESS: 'In progress', DONE: 'Done' };
@@ -85,7 +85,7 @@ export default function Reports({ team, sprints, tasks }) {
                 <YAxis stroke={MUTED} fontSize={12} allowDecimals={false} />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="committedPoints" name="Committed" fill={WARM} radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="committedPoints" name="Committed" fill={SECONDARY} radius={[6, 6, 0, 0]} />
                 <Bar dataKey="completedPoints" name="Completed" fill={ACCENT} radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
