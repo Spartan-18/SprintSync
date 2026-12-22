@@ -9,4 +9,5 @@ import java.util.Optional;
 public interface PeerEvaluationRepository extends JpaRepository<PeerEvaluation, Long> {
     List<PeerEvaluation> findBySprintId(Long sprintId);
     Optional<PeerEvaluation> findBySprintIdAndRaterIdAndRateeId(Long sprintId, Long raterId, Long rateeId);
+    void deleteAllBySprintId(Long sprintId);
 }

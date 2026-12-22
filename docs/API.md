@@ -18,6 +18,7 @@ Errors look like `{ "status": 400, "error": "message" }`. Full interactive docs:
 | POST | `/teams/{id}/sprints` | student member | Create sprint |
 | GET | `/teams/{id}/sprints` | member / faculty | List sprints |
 | PATCH | `/sprints/{id}/status` | student member | PLANNED / ACTIVE / COMPLETED (one active sprint per team) |
+| DELETE | `/sprints/{id}` | student member | Delete a sprint, return its tasks to backlog, and remove its peer evaluations |
 | POST | `/teams/{id}/tasks` | student member | Create task |
 | GET | `/teams/{id}/tasks?sprintId=` | member / faculty | List tasks, optionally by sprint |
 | PUT | `/tasks/{id}` | student member | Edit task |

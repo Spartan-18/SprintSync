@@ -34,4 +34,10 @@ public class SprintController {
                                   @AuthenticationPrincipal User user) {
         return sprints.updateStatus(sprintId, req.status(), user);
     }
+
+    @DeleteMapping("/sprints/{sprintId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long sprintId, @AuthenticationPrincipal User user) {
+        sprints.delete(sprintId, user);
+    }
 }

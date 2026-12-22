@@ -172,6 +172,12 @@ tbody tr + tr td { border-top: 1px solid var(--border); }
 .rating-button.selected { color: #fff; border-color: transparent; background: var(--gradient); }
 .rating-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .peer-count { font-weight: 700; color: var(--primary); }
+.password-field { display: block; position: relative; }
+.password-field .input { padding-right: 3.2rem; }
+.password-toggle { position: absolute; top: 50%; right: .55rem; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
+.password-toggle:hover { color: var(--primary); background: #F1F5F9; }
+.password-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.password-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .received-average { display: flex; flex-direction: column; gap: .7rem; }
 .received-average h2,.received-average p { margin: 0; }
 .average-row { display: grid; grid-template-columns: minmax(110px,150px) 1fr 55px; align-items: center; gap: .75rem; }

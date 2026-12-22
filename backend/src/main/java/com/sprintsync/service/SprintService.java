@@ -7,6 +7,8 @@ import com.sprintsync.model.SprintStatus;
 import com.sprintsync.model.Team;
 import com.sprintsync.model.User;
 import com.sprintsync.repository.SprintRepository;
+import com.sprintsync.repository.TaskRepository;
+import com.sprintsync.repository.PeerEvaluationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -22,6 +24,8 @@ public class SprintService {
 
     private final SprintRepository sprints;
     private final AccessService access;
+    private final TaskRepository tasks;
+    private final PeerEvaluationRepository peerEvaluations;
 
     @Transactional
     public SprintDto create(Long teamId, SprintRequest req, User current) {
@@ -61,5 +65,17 @@ public class SprintService {
         }
         sprint.setStatus(status);
         return SprintDto.from(sprints.save(sprint));
+    }
+
+    @Transactional
+    public void delete(Long sprintId, User current) {
+        Sprint sprint = sprints.findById(sprintId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Sprint not found"));
+        access.requireWrite(sprint.getTeam().getId(), current);
+        var sprintTasks = tasks.findBySprintId(sprintId);
+        sprintTasks.forEach(task -> task.setSprint(null));
+        tasks.saveAll(sprintTasks);
+        peerEvaluations.deleteAllBySprintId(sprintId);
+        sprints.delete(sprint);
     }
 }

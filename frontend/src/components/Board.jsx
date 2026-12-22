@@ -47,6 +47,14 @@ export default function Board({ team, sprints, tasks, canEdit, reloadSprints, re
     await reloadSprints();
   });
 
+  const deleteSprint = () => run(async () => {
+    const confirmed = window.confirm(`Delete “${sprint.name}”? Its tasks will move to the backlog, and peer ratings for this sprint will be deleted.`);
+    if (!confirmed) return;
+    await api.delete(`/sprints/${sprint.id}`);
+    setSelected(BACKLOG);
+    await Promise.all([reloadSprints(), reloadTasks()]);
+  });
+
   return (
     <section>
       <div className="toolbar">
@@ -79,6 +87,7 @@ export default function Board({ team, sprints, tasks, canEdit, reloadSprints, re
             <div className="progress inset"><span style={{ width: points ? `${(donePoints / points) * 100}%` : 0 }} /></div>
             {canEdit && sprint.status === 'PLANNED' && <button className="btn" onClick={() => changeSprintStatus('ACTIVE')}>Start sprint</button>}
             {canEdit && sprint.status === 'ACTIVE' && <button className="btn" onClick={() => changeSprintStatus('COMPLETED')}>Complete sprint</button>}
+            {canEdit && <button className="btn btn-danger" onClick={deleteSprint}>Delete sprint</button>}
           </div>
         </div>
       )}
