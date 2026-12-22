@@ -159,6 +159,25 @@ tbody tr + tr td { border-top: 1px solid var(--border); }
 .evidence ul { margin-top: .3rem; }
 .method-note { font-size: .88rem; }
 .faculty-overview { margin-top: 1rem; }
+.peer-toolbar { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.peer-toolbar label { display: inline; }
+.peer-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 1rem; }
+.peer-card { display: flex; flex-direction: column; gap: .9rem; }
+.peer-card h2 { margin: 0; }
+.rating-field { border: 0; padding: 0; margin: 0; min-width: 0; }
+.rating-field legend { font-weight: 700; margin-bottom: .35rem; }
+.rating-buttons { display: flex; gap: .5rem; }
+.rating-button { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--ink); font: inherit; font-weight: 750; cursor: pointer; }
+.rating-button:hover { border-color: var(--primary); color: var(--primary); }
+.rating-button.selected { color: #fff; border-color: transparent; background: var(--gradient); }
+.rating-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.peer-count { font-weight: 700; color: var(--primary); }
+.received-average { display: flex; flex-direction: column; gap: .7rem; }
+.received-average h2,.received-average p { margin: 0; }
+.average-row { display: grid; grid-template-columns: minmax(110px,150px) 1fr 55px; align-items: center; gap: .75rem; }
+.average-row .progress { height: 10px; }
+.received-comments blockquote { margin: .45rem 0; padding: .6rem .8rem; border-left: 3px solid var(--primary); background: #F3F6FB; color: var(--ink); }
+@media (max-width: 500px) { .average-row { grid-template-columns: 1fr 55px; } .average-row .progress { grid-column: 1 / -1; grid-row: 2; } }
 @media print {
   body { background: #fff; }
   .navbar,.back,.team-head,.segmented,.report-actions { display: none !important; }

@@ -6,11 +6,13 @@ import Board from '../components/Board.jsx';
 import Reports from '../components/Reports.jsx';
 import TeamSettings from '../components/TeamSettings.jsx';
 import FacultyReport from '../components/FacultyReport.jsx';
+import PeerReview from '../components/PeerReview.jsx';
 
 const TABS = [
   { key: 'board', label: 'Sprint board' },
   { key: 'reports', label: 'Reports' },
   { key: 'team', label: 'Team' },
+  { key: 'peer-review', label: 'Peer review' },
 ];
 
 export default function TeamPage() {
@@ -67,6 +69,7 @@ export default function TeamPage() {
       )}
       {tab === 'reports' && <Reports team={team} sprints={sprints} tasks={tasks} />}
       {tab === 'team' && <TeamSettings team={team} canEdit={canEdit} reloadTeam={loadTeam} />}
+      {tab === 'peer-review' && <PeerReview team={team} sprints={sprints} />}
       {tab === 'faculty-report' && !canEdit && <FacultyReport teamId={team.id} />}
     </>
   );
