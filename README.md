@@ -6,7 +6,7 @@ Built for the *Software Engineering Project Management* course.
 
 ## Features
 
-- Register and sign in (JWT). Two roles: **Student** (full access to their teams) and **Faculty** (read-only view for every team).
+- Register and sign in (JWT). Two roles: **Student** (full access to their teams) and **Faculty** (read-only for every team).
 - Create a team or join one with a 6-character code.
 - Product backlog, sprints (planned / active / completed), and a drag-and-drop Kanban board.
 - Tasks with story points, priority and assignee.
